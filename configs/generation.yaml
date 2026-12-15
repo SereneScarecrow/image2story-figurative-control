@@ -1,0 +1,17 @@
+# output folder name
+experiment: exp1-generation
+
+# generation params
+backend: ollama
+temperature: 0.75
+max_tokens: 2048
+extra: {num_ctx: 8192}
+
+# experiment grid
+prompts: [generation_base, generation_figurative]
+models:  []
+seed: 67
+
+# data
+dataset:
+  path: data/

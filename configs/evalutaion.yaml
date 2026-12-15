@@ -1,0 +1,16 @@
+experiment: exp1-judge
+
+# evaluation params
+backend: gigachat
+model: GigaChat-2-Max
+temperature: 0.0
+max_tokens: 1500
+extra: {}
+
+prompt: judge
+
+# data
+path: 
+
+# JSON-schema
+schema:
