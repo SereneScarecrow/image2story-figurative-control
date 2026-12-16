@@ -4,7 +4,7 @@ Runs the LLM judge over the generated texts of a VLM experiment.
 The parameters are stated in the config (configs/evaluation.yaml).
 The texts to judge come from the generations.jsonl of a generation run.
 
-Every run lives in its own folder results/<experiment>_judge_<time>/:
+Every run lives in its own folder results/<experiment>_<time>/:
     manifest.json     facts about the run: config, judge model, prompt, inputs, status
     judgments.jsonl   one line per judged text, appended (and fsynced) right after the call
 
@@ -423,7 +423,7 @@ def runner(config_path: Path, resume_run_id: str | None = None, results_dir: Pat
         manifest.pop("error", None)
         manifest["resumes"].append({"at": now_iso(), "backend": header["backend"]})
     else:
-        run_id = make_run_id(f"{cfg.experiment}_judge")
+        run_id = make_run_id(cfg.experiment)
         out = results_dir / run_id
         out.mkdir(parents=True)
         manifest = {"run_id": run_id, **header}
