@@ -1,2 +1,36 @@
-.venv
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# virtual environment
+.venv/
+venv/
+env/
+
+# editable install / build artifacts
+*.egg-info/
+*.pth
+
+# experiment outputs
+results/
+
+# secrets and local config
 .env
+.env.*
+!.env.example
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Jupyter / caches
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
