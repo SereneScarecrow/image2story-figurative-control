@@ -31,11 +31,11 @@ from pathlib import Path
 import yaml
 from tqdm import tqdm
 
-from vlmexp.llm.base import LLMClient, LLMError, Request, create_client
+from vlmexp.llm.base import LLMClient, LLMError, Request, Response, create_client
 from vlmexp.llm.prompts import Prompt, load_prompt
 
 # vlmexp/pipeline/evaluate.py -> project root
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 PROMPTS_DIR = PROJECT_ROOT / "prompts"
 RESULTS_DIR = PROJECT_ROOT / "results"
 

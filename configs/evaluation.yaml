@@ -12,12 +12,12 @@ prompt: judge
 # data
 path: 
   dataset: data/dataset
-  generated_texts: results/exp1-generation_20261216-043110
+  generated_texts: results/exp1-generation_20261216-043110/generations.jsonl
 
 # JSON-schema
 schema:
   type: "object"
-  required: ["illustration_fit", "grammar", "narrative", "descriptive", "coherence", "faithfulness"]
+  required: ["illustration_fit", "grammar", "narrative", "descriptive", "coherence"]
   additionalProperties: false
   properties:
     illustration_fit:
