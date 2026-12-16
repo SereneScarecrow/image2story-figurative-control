@@ -15,9 +15,6 @@ env/
 *.egg-info/
 *.pth
 
-# experiment outputs
-results/
-
 # secrets and local config
 .env
 .env.*
