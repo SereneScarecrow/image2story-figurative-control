@@ -61,13 +61,21 @@ class GigaChatClient(LLMClient):
         self._scope = scope or os.environ.get("GIGACHAT_SCOPE") or "GIGACHAT_API_PERS"
 
     def generate(self, request: Request) -> Response:
-        if request.images:
-            raise LLMError("GigaChatClient does not support images yet")
-
         messages = []
         if request.system:
             messages.append(Messages(role=MessagesRole.SYSTEM, content=request.system))
-        messages.append(Messages(role=MessagesRole.USER, content=request.prompt))
+
+        user_message = Messages(role=MessagesRole.USER, content=request.prompt)
+
+        if request.images:
+            file_ids = []
+            for image_path in request.images:
+                with open(image_path, "rb") as f:
+                    uploaded = self._client.upload_file(f, purpose="general")
+                file_ids.append(uploaded.id_)
+            user_message.attachments = file_ids
+
+        messages.append(user_message)
 
         payload = {
             "model": request.model,
@@ -77,8 +85,12 @@ class GigaChatClient(LLMClient):
         if request.max_tokens is not None:
             payload["max_tokens"] = request.max_tokens
         if request.schema is not None:
-            payload["response_format"] = {"type": "json_schema", "schema": request.schema, "strict": True}
-        payload.update(request.extra)  # top_p, repetition_penalty, ...
+            payload["response_format"] = {
+                "type": "json_schema",
+                "schema": request.schema,
+                "strict": True,
+            }
+        payload.update(request.extra)
 
         start = time.perf_counter()
         try:
