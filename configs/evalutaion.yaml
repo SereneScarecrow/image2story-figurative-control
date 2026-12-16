@@ -4,13 +4,49 @@ experiment: exp1-judge
 backend: gigachat
 model: GigaChat-2-Max
 temperature: 0.0
-max_tokens: 1500
+max_tokens: 2048
 extra: {}
 
 prompt: judge
 
 # data
 path: 
+  dataset: data/dataset
+  generated_texts: results/exp1-generation_20261216-043110
 
 # JSON-schema
 schema:
+  type: "object"
+  required: ["illustration_fit", "grammar", "narrative", "descriptive", "coherence", "faithfulness"]
+  additionalProperties: false
+  properties:
+    illustration_fit:
+      type: "integer"
+      minimum: 1
+      maximum: 5
+      description: "Насколько текст подходит в качестве иллюстрации к рассказу: соответствие персонажам, сюжету и сцене. Оценка от 1 до 5, где 1 — совсем не подходит, 5 — идеально описывает сцену из рассказа."
+    grammar:
+      type: "integer"
+      minimum: 1
+      maximum: 5
+      description: "Грамматическая корректность текста. Оценка от 1 до 5, где 1 — множество грубых грамматических ошибок, 5 — безупречная грамматика, нет ни одной ошибки."
+    narrative:
+      type: "integer"
+      minimum: 1
+      maximum: 5
+      description: "Насколько текст похож на повествование: наличие действий, развития сюжета, динамики. Оценка от 1 до 5, где 1 — почти нет никаких действий и развития сюжета, 5 — очень динамичный текст, соответствует повествованию."
+    descriptive:
+      type: "integer"
+      minimum: 1
+      maximum: 5
+      description: "Насколько текст похож на описание: наличие описательных элементов, статичных деталей, отсутствие действий. Оценка от 1 до 5, где 1 — почти нет описательных элементов, 5 — весь текст состоит из описаний, нет никаких действий или сюжетного развития."
+    coherence:
+      type: "integer"
+      minimum: 1
+      maximum: 5
+      description: "Связность и логичность текста: переходы между предложениями, отсутствие резких скачков, единая мысль. Оценка от 1 до 5, где 1 — текст рассыпается на несвязанные фразы, 5 — полностью связный и логичный текст."
+    faithfulness:
+      type: "integer"
+      minimum: 1
+      maximum: 5
+      description: "Отсутствие галлюцинаций: не придумывает ли текст детали, которых нет на изображении или в рассказе. Оценка от 1 до 5, где 1 — много выдуманных деталей, противоречащих источнику, 5 — всё содержание соответствует изображению и рассказу."
