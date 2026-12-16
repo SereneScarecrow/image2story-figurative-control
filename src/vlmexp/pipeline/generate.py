@@ -37,7 +37,7 @@ from vlmexp.llm.base import LLMClient, LLMError, Request, Response, create_clien
 from vlmexp.llm.prompts import Prompt, load_prompt
 
 # vlm/pipeline/generate_vlm.py -> project root
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 PROMPTS_DIR = PROJECT_ROOT / "prompts"
 RESULTS_DIR = PROJECT_ROOT / "results"
 
@@ -511,7 +511,7 @@ def runner(config_path: Path, resume_run_id: str | None = None, results_dir: Pat
         write_json_atomic(out / MANIFEST_NAME, manifest)
         if status != "completed":
             print(f"\nProgress saved ({len(done)}/{manifest['n_planned']}). To continue:\n"
-                  f"  python -m vlm.pipeline.generate_vlm {config_path} --resume {run_id}")
+                  f"  python -m vlmexp.pipeline.generate {config_path} --resume {run_id}")
 
     print(f"Done: {out}")
     return out
