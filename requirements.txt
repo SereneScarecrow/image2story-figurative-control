@@ -1,3 +1,7 @@
+pandas
+matplotlib
+seaborn
+pymorphy3
 tqdm
 pyyaml
 python-dotenv
