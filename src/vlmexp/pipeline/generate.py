@@ -15,8 +15,8 @@ dataset folder (any names, any order); the folder is scanned on every run, so th
 manifest lists the exact images it was planned for.
 
 Usage:
-    python -m vlmexp.pipeline.generate_vlm configs/generation.yaml
-    python -m vlmexp.pipeline.generate_vlm configs/generation.yaml --resume <run_id>
+    python -m vlmexp.pipeline.generate configs/generation.yaml
+    python -m vlmexp.pipeline.generate configs/generation.yaml --resume <run_id>
 """
 
 import argparse

@@ -10,7 +10,7 @@ extra: {num_ctx: 8192}
 # experiment grid
 prompts: [generation_base, generation_figurative]
 models:  [gemma3:4b, qwen3.5:4b, minicpm-v4.5]
-seed: 67
+seeds: [67]
 
 # data
 dataset:
