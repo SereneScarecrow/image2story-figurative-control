@@ -4,3 +4,5 @@ python-dotenv
 gigachat
 ollama
 httpx
+setuptools
+wheel
